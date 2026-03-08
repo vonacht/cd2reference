@@ -1257,10 +1257,43 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#selectfromarray" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SelectFromArray
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#squarewave" class="md-nav__link">
     <span class="md-ellipsis">
       
         SquareWave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopwatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StopWatch
       
     </span>
   </a>
@@ -1383,6 +1416,17 @@
     <span class="md-ellipsis">
       
         TriggerOnChange
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#triggertimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TriggerTimer
       
     </span>
   </a>
@@ -2302,10 +2346,43 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#selectfromarray" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SelectFromArray
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#squarewave" class="md-nav__link">
     <span class="md-ellipsis">
       
         SquareWave
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stopwatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StopWatch
       
     </span>
   </a>
@@ -2435,6 +2512,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#triggertimer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TriggerTimer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#trigger-examples" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2496,7 +2584,30 @@
     }
 </code></pre>
 <h2 id="and-or-not">And, Or, Not</h2>
-<p>Basic boolean operators.</p>
+<p>Basic boolean operators that can be used on the outputs of boolean mutators. <code>And</code> and <code>Or</code> can take any number of inputs:</p>
+<pre><code class="language-json">{
+    &quot;Mutate&quot;: &quot;And&quot;,
+    &quot;A&quot;: {&quot;Mutator1&quot;},
+    &quot;B&quot;: {&quot;Mutator2&quot;},
+    &quot;C&quot;: {&quot;Mutator3&quot;},
+    &quot;D&quot;: {&quot;Mutator4&quot;}
+}
+</code></pre>
+<p>and like all other similar mutators, the names of the fields can be whatever you want:</p>
+<pre><code class="language-json">{
+    &quot;Mutate&quot;: &quot;Or&quot;,
+    &quot;First&quot;: {&quot;Mutator1&quot;},
+    &quot;Second&quot;: {&quot;Mutator2&quot;},
+    &quot;Third&quot;: {&quot;Mutator3&quot;},
+    &quot;Fourth&quot;: {&quot;Mutator4&quot;}
+}
+</code></pre>
+<p>The <code>Not</code> mutator takes a single boolean <code>Value</code> field and will return its complement. As a trivial example, the following always returns <code>true</code>:</p>
+<pre><code class="language-json">{
+    &quot;Mutate&quot;: &quot;Not&quot;,
+    &quot;Value&quot;: false
+}
+</code></pre>
 <h2 id="bybiome">ByBiome</h2>
 <p>Change the value based on the mission biome. If a value isn't set for a biome it will use the 'Default' value. A 'Default' must be set unless a value is specified for biomes. If a biome is not recognized and no default is specified, the value for CrystallineCaverns will be used.</p>
 <table>
@@ -3123,7 +3234,14 @@ Valid operators are: ==, &gt;=, &gt;, &lt;=, &lt;</p>
 }
 </code></pre>
 <h2 id="ifonspacerig">IfOnSpaceRig</h2>
-<p>Returns True on the Space Rig. </p>
+<p>The mutator is true when the dwarves are in the space rig, with a syntax similar to the <code>If</code> mutator:</p>
+<pre><code class="language-json">{
+    &quot;Mutate&quot;: &quot;IfOnSpaceRig&quot;,
+    &quot;Then&quot;: true,
+    &quot;Else&quot;: false
+}
+</code></pre>
+<p>This mutator is mainly used in conjunction with the <code>NextDifficulty</code> module, see in <a href="../modules/">Modules</a>.</p>
 <h2 id="int2string">Int2String</h2>
 <p>Converts an integer to a string value so it can be used in the <code>Messages</code> <a href="../modules/">module</a>. For conversion from floats to strings, consider <code>Float2String</code> above.</p>
 <h2 id="join">Join</h2>
@@ -3280,6 +3398,132 @@ Optionally, a second list <code>Weights</code> provides weights for weighted sam
 },
 ...
 </code></pre>
+<h2 id="selectfromarray">SelectFromArray</h2>
+<p>Accepts an index <code>Select</code> to pick a value from an <code>Array</code>. The <code>Select</code> field can be a float and then CD2 will round to the nearest integer.</p>
+<p>Example: a possible way to use the MercyStacks in the <code>Sequence</code> mutator example below.</p>
+<pre><code class="language-json">{
+    &quot;DifficultySetting&quot;: {
+         &quot;ReviveHealthRatio&quot;: {
+              &quot;Mutate&quot;: &quot;SelectFromArray&quot;,
+              &quot;Select&quot;: {&quot;Var&quot;: &quot;MercyStacks&quot;},
+              &quot;Array&quot;: [ 0.15, 0.2, 0.3, 0.4 ]
+    }
+}
+</code></pre>
+<h2 id="sequence">Sequence</h2>
+<p>A powerful mutator that allows cycling items in a sequence in various ways, including reversing the direction and shuffling. </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sequence</td>
+<td>Array</td>
+<td><em>None</em></td>
+<td>The mutator will return values from this sequence array based on the controls below.</td>
+</tr>
+<tr>
+<td>Next</td>
+<td>Boolean</td>
+<td>False</td>
+<td>When switched from false to true, the sequence is moved forward one position.</td>
+</tr>
+<tr>
+<td>Previous</td>
+<td>Boolean</td>
+<td>False</td>
+<td>When switched from false to true, the sequence is moved backward one position.</td>
+</tr>
+<tr>
+<td>Interval</td>
+<td>Float</td>
+<td><em>None</em></td>
+<td>Every <code>Interval</code> seconds, the sequence is automatically moved forward one position. Default is no interval based progress.</td>
+</tr>
+<tr>
+<td>Repeat</td>
+<td>Boolean</td>
+<td>True</td>
+<td>If true, when Next is triggered or the interval passes on the final element in the list, the sequence returns to the start. Similarly, Previous will wrap from the begining to the end of the sequence. On False, there is no wrapping.</td>
+</tr>
+<tr>
+<td>InitialOffset</td>
+<td>Integer</td>
+<td>0</td>
+<td>The sequence starts and resets to the item in this position. The first item is the 0th item.</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>Boolean</td>
+<td>False</td>
+<td>While true, the sequence is reset and held at the InitialOffset position.</td>
+</tr>
+<tr>
+<td>Shuffle</td>
+<td>Boolean</td>
+<td>False</td>
+<td>If true, the sequence order is randomized every time the sequence repeats or is reset.</td>
+</tr>
+<tr>
+<td>ShuffleOnce</td>
+<td>Boolean</td>
+<td>False</td>
+<td>If true, the sequence order is randomized once per mission and kept the same when reset or when repeating.</td>
+</tr>
+</tbody>
+</table>
+<p>Example: cycle the projectiles of a spitballer following a certain sequence every 3 seconds.</p>
+<pre><code class="language-json">{
+    &quot;Enemies&quot;: {
+        &quot;ED_ShootingPlant&quot;: {
+          &quot;Projectiles&quot;: {
+                &quot;Mutate&quot;: &quot;Sequence&quot;,
+                &quot;Sequence&quot;: [
+                    &quot;PRJ_Crye_SnowBall_C&quot;,
+                    &quot;PRJ_ShootingPlant_C&quot;,
+                    &quot;PRJ_LineCutter2_C&quot;
+                ],
+                &quot;Interval&quot;: 3
+            }
+        }
+    },
+}
+</code></pre>
+<p>Example: Gain a mercy stack every time a player downs up to 4 stacks. Lose a stack every 30 seconds without a player down.</p>
+<pre><code class="language-json">{
+    &quot;Vars&quot;: {
+        &quot;MercyStacks&quot;: {
+            &quot;Type&quot;: &quot;Float&quot;,
+            &quot;Value&quot;: {
+                &quot;Mutate&quot;: &quot;Sequence&quot;,
+                &quot;Sequence&quot;: [0, 1, 2, 3, 4],
+                &quot;Repeat&quot;: false,
+                &quot;Next&quot;: {
+                    &quot;Mutate&quot;: &quot;TriggerOnChange&quot;,
+                    &quot;In&quot;: {&quot;Mutate&quot;: &quot;DwarvesDown&quot;},
+                    &quot;RiseOnly&quot;: true
+                },
+                &quot;Previous&quot;: {
+                    &quot;Mutate&quot;: &quot;TriggerTimer&quot;,
+                    &quot;N&quot;: 30,
+                    &quot;Reset&quot;: {
+                        &quot;Mutate&quot;: &quot;TriggerOnChange&quot;,
+                        &quot;In&quot;: {&quot;Mutate&quot;: &quot;DwarvesDown&quot;},
+                        &quot;RiseOnly&quot;: true
+                    } 
+                }
+            },
+            &quot;Watch&quot;: true
+        }
+    }
+}
+</code></pre>
 <h2 id="squarewave">SquareWave</h2>
 <p>Alternates between two values with a given period.</p>
 <p>Example:
@@ -3318,6 +3562,13 @@ Add and remove stalkers on alternating periods of 250 seconds. </p>
     }
 }
 </code></pre>
+<h2 id="stopwatch">StopWatch</h2>
+<p>A mutator to starts counting seconds when it gets enabled. Accepts the following fields: </p>
+<ul>
+<li><code>Enable</code>: StopWatch counts seconds <code>Enable</code> is true</li>
+<li><code>Reset</code>: Resets the StopWatch back to 0 seconds</li>
+<li><code>AutoReset</code> : Defaults to true. When true, StopWatch resets to 0 seconds automatically when StopWatch is disabled. When false, StopWatch counts total time enabled even if disabled in between.</li>
+</ul>
 <h2 id="timedelta">TimeDelta</h2>
 <p>Change a value over time. Time matches the mission clock in the escape menu in-game, including starting before players receive control of their dwarves.
 The value is determined by <code>InitialValue + RateOfChange * Max(0, Time - StartDelay)</code>.</p>
@@ -3361,6 +3612,13 @@ The value is determined by <code>InitialValue + RateOfChange * Max(0, Time - Sta
 <p>Delays the transition of the <code>In</code> boolean by <code>N</code> seconds.</p>
 <h3 id="triggeronchange">TriggerOnChange</h3>
 <p>It accepts a float input <code>In</code>. The trigger becomes momentarily true if the input float value changes. It accepts the special values <code>RiseOnly</code> and <code>FallOnly</code> to fire only on an increase or a decrease of the input value, respectively. </p>
+<h3 id="triggertimer">TriggerTimer</h3>
+<p>A trigger activated after <code>N</code> seconds pass. It also accepts:</p>
+<ul>
+<li><code>Loop</code> (Boolean): restart the timer after triggering (default: true)</li>
+<li><code>Reset</code> (Boolean): restart the timer for <code>N</code> seconds. While true, timer waits at <code>N</code> seconds.</li>
+<li><code>Enable</code> (Boolean): equivalent to not-Reset, while true timer counts down from <code>N</code>. While false, timer waits at <code>N</code> seconds.</li>
+</ul>
 <h3 id="trigger-examples">Trigger examples</h3>
 <p>The following is an example on how to use triggers. It spawns a small wave of exploders 15 seconds after calling a resupply, but only 30 % of the time: </p>
 <pre><code class="language-json">  &quot;WaveSpawners&quot;: [

@@ -391,6 +391,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#goomba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Goomba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dropresource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DropResource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#heal-advanced-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -785,6 +807,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#goomba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Goomba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dropresource" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DropResource
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#heal-advanced-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1075,6 +1119,11 @@
 <td></td>
 </tr>
 <tr>
+<td>DropResource</td>
+<td>[[DropResource]]</td>
+<td>A special field that allows enemies to drop various resources on death (see below).</td>
+</tr>
+<tr>
 <td>Elite</td>
 <td>Float | Bool</td>
 <td>This field accepts a float number indicating the percentage of Elite enemies that will spawn for that descriptor.</td>
@@ -1088,6 +1137,11 @@
 <td>ForceEliteBase</td>
 <td>ED</td>
 <td>See <code>Elite variants for all enemies</code> below.</td>
+</tr>
+<tr>
+<td>Goomba</td>
+<td>[[Goomba]]</td>
+<td>Allows killing enemies by jumping on them, see below for options.</td>
 </tr>
 <tr>
 <td>Grabber</td>
@@ -1226,6 +1280,126 @@
 </tr>
 </tbody>
 </table>
+<h3 id="goomba"><code>Goomba</code></h3>
+<p>Allows dwarves to damage enemies by jumping/landing on top of the enemy.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enable</td>
+<td>Boolean</td>
+<td>True</td>
+<td></td>
+</tr>
+<tr>
+<td>Cooldown</td>
+<td>Float</td>
+<td>0.2</td>
+<td>Minimum time between successive damage to an enemy from goomba tech</td>
+</tr>
+<tr>
+<td>MaxAngle</td>
+<td>Float</td>
+<td>50</td>
+<td>Max angle the dwarf may be away from a straight down hit to still be counted for goomba. At 180, all impact directions count.</td>
+</tr>
+<tr>
+<td>SpeedThreshold</td>
+<td>Float</td>
+<td>300</td>
+<td>Speed a dwarf must be moving before an impact is considered goomba'ing</td>
+</tr>
+<tr>
+<td>FlattenAmount</td>
+<td>Float</td>
+<td>0</td>
+<td>Amount to flatten an enemy when it is goomba'd between 0 and 0.7</td>
+</tr>
+<tr>
+<td>DamageMultiplier</td>
+<td>Float</td>
+<td>0</td>
+<td>DamageMultiplier * (Speed - SpeedThreshold) + FlatDamage = damage dealt. Because speeds can be high (300-1000), this multiplier may be low.</td>
+</tr>
+<tr>
+<td>FlatDamage</td>
+<td>Float</td>
+<td>0</td>
+<td>Flat damage dealt regardless of speed. If not set and damagemultiplier not set, defaults to 10k damage.</td>
+</tr>
+<tr>
+<td>DamageType</td>
+<td>DamageType</td>
+<td>DMG_Physical</td>
+<td>Most or all DMG_* types supported e.g. DMG_Burn</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dropresource"><code>DropResource</code></h3>
+<p>A special field that allows enemies to drop various resources on death.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enable</td>
+<td>Boolean</td>
+<td>True</td>
+<td>Whether to drop resources when the enemy dies</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>String</td>
+<td>Nitra</td>
+<td>Allowed: Nitra, Gold, Dystrum, Iron, OilShale, RedSugar</td>
+</tr>
+<tr>
+<td>Amount</td>
+<td>Float</td>
+<td>1</td>
+<td>Amount of resource to drop, or hp heal amount of red sugar</td>
+</tr>
+<tr>
+<td>LaunchStrength</td>
+<td>Float</td>
+<td>1</td>
+<td>Strength of resource dispersal</td>
+</tr>
+<tr>
+<td>GoombaOnly</td>
+<td>Boolean</td>
+<td>False</td>
+<td>If true, resources are only dropped if the enemy has been goomba'd.</td>
+</tr>
+</tbody>
+</table>
+<p>Example: a bulk detonator that drops oil shale, for use in Escort missions.</p>
+<pre><code class="language-json">{
+    &quot;EnemiesNoSync&quot;: {
+        &quot;ED_Shale_Bulk&quot;: {
+            &quot;Base&quot;: &quot;ED_Spider_ExploderTank&quot;,
+            &quot;DropResource&quot;: {
+                &quot;Resource&quot;: &quot;OilShale&quot;,
+                &quot;Amount&quot;: 90,
+                &quot;LaunchStrength&quot;: 1
+              }
+        }
+    }
+}
+</code></pre>
 <h3 id="heal-advanced-mode"><code>Heal</code> advanced mode</h3>
 <p><code>Heal</code> can accept the following advanced settings:</p>
 <ul>
@@ -1270,7 +1444,20 @@ by CD2 can be changed with <code>Direct</code>. For example:</p>
 </code></pre>
 <p>In the <a href="../direct/">Direct</a> page you can find a non-exhaustive but fairly complete compilation of all the known direct controls.</p>
 <h3 id="elite-variants-for-all-enemies">Elite variants for all enemies</h3>
-<p>Setting <code>Elite</code> to true or to some float number will only work directly for those enemies that have a vanilla elite variant: guards, grabbers, praetorians, bulks, menaces and trijaws. For the rest of the enemies, an elite base must be specified by setting <code>ForceEliteBase</code> to some existing ED that has an elite variant. As an example, the following snippet creates an elite septic spreader, which won't work without the <code>ForceEliteBase</code>:</p>
+<p>Setting <code>Elite</code> to true or to some float number <em>will only work directly for those enemies that have a vanilla elite variant</em>: </p>
+<ul>
+<li>Glyphid Grunt Guard</li>
+<li>Glyphid Grunt Slasher </li>
+<li>Glyphid Praetorian </li>
+<li>Glyphid Acid Spitter </li>
+<li>Glyphid Menace</li>
+<li>Mactera Spawn</li>
+<li>Mactera Brundle</li>
+<li>Mactera Tri-Jaw</li>
+<li>Mactera Grabber</li>
+<li>Glyphid Bulk Detonator</li>
+</ul>
+<p>For the rest of the enemies, an elite base must be specified by setting <code>ForceEliteBase</code> to some existing ED that has an elite variant. As an example, the following snippet creates an elite septic spreader, which won't work without the <code>ForceEliteBase</code>:</p>
 <pre><code class="language-json">&quot;ED_Elite_Septic_Spreader&quot;: {
     &quot;Base&quot;: &quot;ED_Spider_Lobber&quot;,
     &quot;Elite&quot;: true,
