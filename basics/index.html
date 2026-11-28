@@ -668,7 +668,7 @@
 <li>The top level fields of the file are <a href="../modules/">modules</a> with different functionalities.</li>
 <li>If a module or a field is missing from a CD2 file, the value from the <code>BaseHazard</code> for the file is taken. The <code>BaseHazard</code> can be specified inside the <code>DifficultySetting</code> module. If none is specified, the base hazard is Hazard 5. </li>
 <li>A file that is just <code>{}</code> represents vanilla Hazard 5. </li>
-<li>Most fields that admit floats or ints accept also an array of the same type:</li>
+<li>Some fields that admit floats or ints accept also an array of the same type, especially when unnested (not inside a mutator):</li>
 </ul>
 <pre><code class="language-json">{
     &quot;Caps&quot;: {
@@ -683,7 +683,15 @@
     }
 }
 </code></pre>
-<p>If the lobby has more players than indices in the array, the last value is used.</p>
+<p>If the lobby has more players than indices in the array, the last value is used. Not all fields support this notation, but the <code>ByPlayerCount</code> should always work as a workaround when specifying arrays in any place in the file including nested mutators:</p>
+<pre><code class="language-json">...
+&quot;Mutate&quot;: &quot;ByEscortPhase&quot;,
+&quot;Default&quot;: { 
+  &quot;Mutate&quot;: &quot;ByPlayerCount&quot;,
+  &quot;Values&quot;: [0.5, 0.5, 0.8, 1.2]
+},
+...
+</code></pre>
 <ul>
 <li>Most fields can change based on gameplay conditions using <a href="../mutators/">mutators</a>. The best way to learn how to use them is to look at already existing difficulties and trying to understand what they do.</li>
 </ul>
